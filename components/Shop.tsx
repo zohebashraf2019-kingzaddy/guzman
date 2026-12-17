@@ -1,8 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { useId, useState } from "react";
-import type { Product } from "@/lib/catalog";
+import { useEffect, useId, useState } from "react";
+import { categoryName, productBySlug, type Product } from "@/lib/catalog";
 import { fmt } from "@/lib/i18n";
 import { formatUSD, seatCount, suggestedSets } from "@/lib/pricing";
 import { useCart, useHydrated } from "@/lib/store";
@@ -103,7 +103,8 @@ export function ProductMedia({ p, className = "" }: { p: Product; className?: st
   const m = p.media[0];
   if (!m) return <Illustration category={p.category} className={className} label={p.name[l]} />;
   const src = m.kind === "photo" ? m.src : m.poster;
-  return <img src={src} alt={m.alt[l]} className={`object-cover ${className}`} loading="lazy" decoding="async" />;
+  const cut = m.kind === "photo" && m.cutout;
+  return <img src={src} alt={m.alt[l]} className={`${cut ? "bg-white object-contain p-2" : "object-cover"} ${className}`} loading="lazy" decoding="async" />;
 }
 
 export function ProductCard({ p }: { p: Product }) {
@@ -111,10 +112,11 @@ export function ProductCard({ p }: { p: Product }) {
   const l = useLocale();
   return (
     <article className="card group flex flex-col overflow-hidden">
-      <Link href={lp(l, `/rentals/${p.slug}`)} className="block aspect-[4/3] overflow-hidden bg-ivory" tabIndex={-1} aria-hidden>
+      <Link href={lp(l, `/rentals/${p.slug}`)} className="block aspect-[4/3] overflow-hidden bg-white" tabIndex={-1} aria-hidden>
         <ProductMedia p={p} className="h-full w-full transition-transform duration-300 group-hover:scale-[1.03]" />
       </Link>
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col border-t border-ink/5 p-4">
+        <p className="text-xs font-bold uppercase tracking-[0.12em] text-bronze">{categoryName(p.category, l)}</p>
         <h3 className="font-display text-lg font-bold leading-tight">
           <Link href={lp(l, `/rentals/${p.slug}`)} className="inline-flex min-h-[44px] items-center hover:underline">{p.name[l]}</Link>
         </h3>
@@ -158,6 +160,44 @@ export function SeatHelper({ dark = false }: { dark?: boolean }) {
         </div>
       )}
       <p className={`mt-2 text-sm ${dark ? "text-ivory/70" : "text-ink/65"}`}>{t.setup.noTentNote}</p>
+    </div>
+  );
+}
+
+/** Confirmation after any add, with a straight path to checkout. */
+export function AddedToast() {
+  const t = useT();
+  const l = useLocale();
+  const last = useCart((s) => s.lastAdded);
+  const dismiss = useCart((s) => s.dismissAdded);
+  const lines = useCart((s) => s.lines);
+  const setStep = useCart((s) => s.setPlanStep);
+  const ev = useCart((s) => s.event);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (!last) return;
+    setShow(true);
+    const tm = setTimeout(() => setShow(false), 6000);
+    return () => clearTimeout(tm);
+  }, [last]);
+  if (!last || !show) return null;
+  const p = productBySlug(last.slug);
+  const count = lines.reduce((a, x) => a + x.qty, 0);
+  return (
+    <div role="status" className="no-print fixed inset-x-3 bottom-[72px] z-50 mx-auto max-w-md rounded-2xl bg-ink p-4 text-ivory shadow-2xl md:bottom-6 md:left-auto md:right-6 md:mx-0">
+      <div className="flex items-start gap-3">
+        {p && <img src={`/gzm/products/${p.slug}.jpg`} alt="" className="h-14 w-14 shrink-0 rounded-xl bg-white object-contain p-1" />}
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-gold">✓ {t.rentals.added}</p>
+          <p className="truncate">{last.qty} × {p?.name[l]}</p>
+          <p className="text-sm text-ivory/70">{t.cart.title}: {count} {t.nav.items}</p>
+        </div>
+        <button type="button" aria-label={t.nav.close} className="-mr-1 -mt-1 h-11 w-11 shrink-0 rounded-full text-xl hover:bg-ivory/10" onClick={() => (setShow(false), dismiss())}>×</button>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Link href={lp(l, "/my-event")} className="btn-line-light !px-3 text-sm" onClick={() => setShow(false)}>{t.cart.viewCart}</Link>
+        <Link href={lp(l, "/plan")} className="btn-gold !px-3 text-sm" onClick={() => (setShow(false), setStep(ev.eventType && ev.date && ev.guests ? 7 : 0))}>{t.cart.checkout}</Link>
+      </div>
     </div>
   );
 }

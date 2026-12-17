@@ -24,14 +24,14 @@ export function ProductDetail({ slug }: { slug: string }) {
       </nav>
       <div className="mt-2 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <div className="overflow-hidden rounded-3xl bg-ivory">
+          <div className="overflow-hidden rounded-3xl border border-ink/10 bg-ivory">
             {!m ? (
               <figure>
                 <Illustration category={p.category} className="aspect-[4/3] w-full" label={p.name[l]} />
                 <figcaption className="px-4 py-2 text-sm text-ink/65">{t.product.illustration}</figcaption>
               </figure>
             ) : m.kind === "photo" ? (
-              <img src={m.src} alt={m.alt[l]} className="aspect-[4/3] w-full object-cover" />
+              <img src={m.src} alt={m.alt[l]} className={`aspect-[4/3] w-full ${m.cutout ? "bg-white object-contain p-6" : "object-cover"}`} />
             ) : (
               <video className="mx-auto aspect-[9/16] max-h-[640px] bg-ink object-contain" src={m.src} poster={m.poster} controls playsInline muted preload="none" aria-label={m.alt[l]}>
                 {m.captions && <track kind="captions" src={m.captions.en} srcLang="en" label="English" default={l === "en"} />}
@@ -42,13 +42,13 @@ export function ProductDetail({ slug }: { slug: string }) {
           {p.media.length > 1 && (
             <div className="mt-3 flex gap-2" role="group" aria-label="Media">
               {p.media.map((x, k) => (
-                <button key={k} type="button" aria-pressed={k === i} onClick={() => setI(k)} className={`h-16 w-16 overflow-hidden rounded-xl ring-2 ${k === i ? "ring-ink" : "ring-transparent"}`}>
+                <button key={k} type="button" aria-pressed={k === i} onClick={() => setI(k)} className={`h-16 w-16 overflow-hidden rounded-xl border border-ink/10 bg-white ring-2 ${k === i ? "ring-ink" : "ring-transparent"}`}>
                   <img src={x.kind === "photo" ? x.src : x.poster} alt={`${x.alt[l]}${x.kind === "video" ? " (video)" : ""}`} className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
           )}
-          {m && <p className="mt-2 text-sm text-ink/60">{t.product.photoNote}</p>}
+          {m && !(m.kind === "photo" && m.cutout) && <p className="mt-2 text-sm text-ink/60">{t.product.photoNote}</p>}
 
           <section className="mt-8">
             <h2 className="font-display text-2xl font-bold">{t.product.setupQs}</h2>

@@ -22,6 +22,9 @@ type CartState = {
   event: EventInfo;
   lines: CartLine[];
   lastRemoved?: { line: CartLine; index: number };
+  /** Drives the "added" confirmation. Not persisted. */
+  lastAdded?: { slug: string; qty: number; at: number };
+  dismissAdded: () => void;
   planStep: number;
   setEvent: (p: Partial<EventInfo>) => void;
   addLine: (slug: string, qty?: number, options?: Record<string, string>, colorPref?: string) => void;
@@ -45,15 +48,17 @@ export const useCart = create<CartState>()(
       lines: [],
       planStep: 0,
       setEvent: (p) => set((s) => ({ event: { ...s.event, ...p } })),
+      dismissAdded: () => set({ lastAdded: undefined }),
       addLine: (slug, qty = 1, options, colorPref) =>
         set((s) => {
+          const lastAdded = { slug, qty, at: Date.now() };
           const i = s.lines.findIndex((l) => l.slug === slug && sameOptions(l.options, options));
           if (i >= 0) {
             const lines = [...s.lines];
             lines[i] = { ...lines[i], qty: lines[i].qty + qty, colorPref: colorPref ?? lines[i].colorPref };
-            return { lines };
+            return { lines, lastAdded };
           }
-          return { lines: [...s.lines, { key: newKey(), slug, qty, options, colorPref }] };
+          return { lines: [...s.lines, { key: newKey(), slug, qty, options, colorPref }], lastAdded };
         }),
       setQty: (key, qty) => set((s) => ({ lines: s.lines.map((l) => (l.key === key ? { ...l, qty: Math.max(1, Math.min(999, qty)) } : l)) })),
       setOptions: (key, options) => set((s) => ({ lines: s.lines.map((l) => (l.key === key ? { ...l, options } : l)) })),

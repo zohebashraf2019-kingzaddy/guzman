@@ -231,8 +231,9 @@ export function MyEvent() {
               router.push(lp(l, "/plan"));
             }}
           >
-            {t.cart.request}
+            {t.cart.checkoutCta} →
           </button>
+          <p className="mt-2 text-xs text-ink/65">{t.cart.checkoutSteps}</p>
           {needsChoice && <p className="err">{t.rentals.choose}</p>}
           <p className="mt-3 text-sm text-ink/75">{t.cart.requestNote}</p>
           <div className="no-print mt-4 grid grid-cols-2 gap-2">

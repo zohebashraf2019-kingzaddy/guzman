@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useState } from "react";
@@ -142,7 +143,25 @@ export function RentalsBrowser() {
   return (
     <div className="mt-6 grid gap-8 lg:grid-cols-[250px_1fr]">
       <aside className="hidden lg:block" aria-label={t.rentals.filters}>{Filters}</aside>
-      <div>
+      <div className="min-w-0">
+        <nav aria-label={t.rentals.category} className="-mx-4 mb-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+          <ul className="flex gap-2">
+            {[{ id: "", name: { en: t.rentals.all, es: t.rentals.all }, thumb: "" }, ...CATEGORIES].map((c) => (
+              <li key={c.id || "all"} className="shrink-0">
+                <button
+                  type="button"
+                  aria-pressed={cat === c.id}
+                  onClick={() => update({ cat: c.id })}
+                  className={`flex min-h-[52px] items-center gap-2 rounded-full border py-1 pl-1 pr-4 text-sm font-semibold ${cat === c.id ? "border-ink bg-ink text-ivory" : "border-ink/15 bg-white hover:border-ink"} ${c.id ? "" : "pl-4"}`}
+                >
+                  {c.thumb && <img src={c.thumb} alt="" className="h-10 w-10 rounded-full bg-white object-contain p-0.5" loading="lazy" />}
+                  {c.name[l]}
+                  <span className={cat === c.id ? "text-gold" : "text-ink/50"}>{c.id ? counts[c.id] : searched.length}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-[220px] flex-1">
             <label htmlFor={`${id}-q`} className="sr-only">{t.rentals.search}</label>
@@ -157,7 +176,7 @@ export function RentalsBrowser() {
           </button>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <p aria-live="polite" className="font-semibold">{fmt(t.rentals.results, { n: items.length })}</p>
+          <p aria-live="polite" className="font-semibold">{(items.length === 1 ? t.rentals.result1 : fmt(t.rentals.results, { n: items.length }))}</p>
           <p className="text-ink/70">
             {h && event.date ? (
               <>
@@ -178,6 +197,34 @@ export function RentalsBrowser() {
               <button type="button" className="btn-dark" onClick={() => (setQ(""), router.replace(pathname, { scroll: false }))}>{t.rentals.clear}</button>
               <a href={smsHref(`${l === "es" ? "Hola GZM, busco" : "Hi GZM, I’m looking for"}: ${q}`)} className="btn-line">{t.bar.text} GZM</a>
             </div>
+          </div>
+        ) : !filtered ? (
+          <div className="mt-6 space-y-12">
+            {CATEGORIES.map((c) => {
+              const group = items.filter((p) => p.category === c.id);
+              if (!group.length) return null;
+              return (
+                <section key={c.id} aria-labelledby={`${id}-${c.id}`}>
+                  <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-2">
+                    <div className="flex items-center gap-3">
+                      <img src={c.thumb} alt="" className="h-12 w-12 rounded-xl border border-ink/10 bg-white object-contain p-0.5" loading="lazy" />
+                      <div>
+                        <h2 id={`${id}-${c.id}`} className="font-display text-2xl font-bold">{c.name[l]}</h2>
+                        <p className="text-sm text-ink/65">{c.blurb[l]}</p>
+                      </div>
+                    </div>
+                    <button type="button" className="min-h-[44px] text-sm font-semibold underline underline-offset-4" onClick={() => update({ cat: c.id })}>
+                      {(group.length === 1 ? t.rentals.result1 : fmt(t.rentals.results, { n: group.length }))} →
+                    </button>
+                  </div>
+                  <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                    {group.map((p) => (
+                      <ProductCard key={p.slug} p={p} />
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </div>
         ) : (
           <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

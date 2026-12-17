@@ -3,7 +3,6 @@ import Link from "next/link";
 import { TentDivider } from "@/components/Brand";
 import { HeroMedia, PlannerBar, SetupFeature, VideoClip } from "@/components/Home";
 import { PopularRentals } from "@/components/Lists";
-import { Illustration } from "@/components/Illustration";
 import { BUSINESS, smsHref } from "@/lib/business";
 import { CATEGORIES } from "@/lib/catalog";
 import { FAQ } from "@/lib/content";
@@ -68,7 +67,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {small.map((c) => (
             <li key={c.id}>
               <Link href={p(`/rentals?cat=${c.id}`)} className="flex min-h-[64px] items-center gap-3 rounded-2xl border border-ink/10 bg-white py-2 pl-2 pr-5 hover:border-ink">
-                <Illustration category={c.id} className="h-12 w-14 rounded-xl" />
+                <img src={c.thumb} alt="" loading="lazy" className="h-12 w-14 rounded-xl bg-white object-contain" />
                 <span>
                   <span className="block font-semibold">{c.name[l]}</span>
                   <span className="block text-sm text-ink/65">{c.blurb[l]}</span>

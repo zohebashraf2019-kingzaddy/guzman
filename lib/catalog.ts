@@ -46,7 +46,7 @@ export type ResourceId =
 export type SetupQuestion = "surface" | "power" | "water" | "access" | "utilities";
 
 export type Media =
-  | { kind: "photo"; src: string; alt: L10n; verified: boolean; note?: string }
+  | { kind: "photo"; src: string; alt: L10n; verified: boolean; note?: string; cutout?: boolean }
   | { kind: "video"; src: string; poster: string; captions?: { en: string; es: string }; alt: L10n; verified: boolean; note?: string };
 
 export type Product = {
@@ -81,16 +81,16 @@ export type Product = {
   verification: string[];
 };
 
-export const CATEGORIES: { id: CategoryId; name: L10n; blurb: L10n; image?: string }[] = [
-  { id: "packages", name: { en: "Packages", es: "Paquetes" }, blurb: { en: "Tent, seating, lights and heat together", es: "Carpa, asientos, luces y calentador juntos" }, image: "/gzm/tent-night.jpg" },
-  { id: "bounce-houses", name: { en: "Bounce houses", es: "Brincolines" }, blurb: { en: "13×13 castles for the backyard", es: "Castillos de 13×13 para el patio" }, image: "/gzm/castle.jpg" },
-  { id: "combos", name: { en: "Bounce & slide combos", es: "Combos con resbaladilla" }, blurb: { en: "Jump and slide in one unit", es: "Brincar y deslizarse en uno" }, image: "/gzm/combo-wide.jpg" },
-  { id: "water-slides", name: { en: "Water slides", es: "Resbaladillas de agua" }, blurb: { en: "15 to 18 ft for summer", es: "De 15 a 18 pies para el verano" }, image: "/gzm/video/dolphin-poster.jpg" },
-  { id: "tents", name: { en: "Tents", es: "Carpas" }, blurb: { en: "20×20 high-peak shade", es: "Carpa de 20×20 de pico alto" }, image: "/gzm/tent-backyard.jpg" },
-  { id: "tables-chairs", name: { en: "Tables & chairs", es: "Mesas y sillas" }, blurb: { en: "Seat every guest", es: "Asientos para cada invitado" } },
-  { id: "linens", name: { en: "Linens", es: "Manteles" }, blurb: { en: "Tablecloths and stretch covers", es: "Manteles y fundas elásticas" } },
-  { id: "extras", name: { en: "Extras", es: "Extras" }, blurb: { en: "Covers, coolers, power, shade", es: "Fundas, hieleras, energía, sombra" } },
-  { id: "heating", name: { en: "Heating", es: "Calefacción" }, blurb: { en: "Propane patio heaters", es: "Calentadores de patio de propano" } },
+export const CATEGORIES: { id: CategoryId; name: L10n; blurb: L10n; image?: string; thumb: string }[] = [
+  { id: "packages", name: { en: "Packages", es: "Paquetes" }, blurb: { en: "Tent, seating, lights and heat together", es: "Carpa, asientos, luces y calentador juntos" }, thumb: "/gzm/products/gzm-20x20-package.jpg", image: "/gzm/tent-night.jpg" },
+  { id: "bounce-houses", name: { en: "Bounce houses", es: "Brincolines" }, blurb: { en: "13×13 castles for the backyard", es: "Castillos de 13×13 para el patio" }, thumb: "/gzm/products/purple-palace-13x13.jpg", image: "/gzm/castle.jpg" },
+  { id: "combos", name: { en: "Bounce & slide combos", es: "Combos con resbaladilla" }, blurb: { en: "Jump and slide in one unit", es: "Brincar y deslizarse en uno" }, thumb: "/gzm/products/mini-combo-dry.jpg", image: "/gzm/combo-wide.jpg" },
+  { id: "water-slides", name: { en: "Water slides", es: "Resbaladillas de agua" }, blurb: { en: "15 to 18 ft for summer", es: "De 15 a 18 pies para el verano" }, thumb: "/gzm/products/dolphin-15.jpg", image: "/gzm/video/dolphin-poster.jpg" },
+  { id: "tents", name: { en: "Tents", es: "Carpas" }, blurb: { en: "20×20 high-peak shade", es: "Carpa de 20×20 de pico alto" }, thumb: "/gzm/products/tent-20x20-high-peak.jpg", image: "/gzm/tent-backyard.jpg" },
+  { id: "tables-chairs", name: { en: "Tables & chairs", es: "Mesas y sillas" }, blurb: { en: "Seat every guest", es: "Asientos para cada invitado" }, thumb: "/gzm/products/set-round-8.jpg" },
+  { id: "linens", name: { en: "Linens", es: "Manteles" }, blurb: { en: "Tablecloths and stretch covers", es: "Manteles y fundas elásticas" }, thumb: "/gzm/products/linen-rect.jpg" },
+  { id: "extras", name: { en: "Extras", es: "Extras" }, blurb: { en: "Covers, coolers, power, shade", es: "Fundas, hieleras, energía, sombra" }, thumb: "/gzm/products/chair-cover-banquet.jpg" },
+  { id: "heating", name: { en: "Heating", es: "Calefacción" }, blurb: { en: "Propane patio heaters", es: "Calentadores de patio de propano" }, thumb: "/gzm/products/heater-propane.jpg" },
 ];
 
 const ONE_DAY: L10n = { en: "per day", es: "por día" };
@@ -208,12 +208,12 @@ export const PRODUCTS: Product[] = [
   },
 
   // ── Bounce houses ────────────────────────────────────────
-  bounce("circus-13x13", "Circus", "bh-circus", { featured: true, verification: ["Need a verified photo of the Circus model. The outdoor.png photo may show it (circus-tent front) but is not tied until GZM confirms.", "Confirm dimensions, clearance and power needs."] }),
-  bounce("palm-13x13", "Palm", "bh-palm", { verification: ["Need a verified photo of the Palm model.", "Confirm dimensions, clearance and power needs."] }),
-  bounce("purple-palace-13x13", "Purple Palace", "bh-purple-palace", { verification: ["castle.png shows a purple-towered castle that may be the Purple Palace. Not tied until GZM confirms.", "Confirm dimensions, clearance and power needs."] }),
+  bounce("circus-13x13", "Circus", "bh-circus", { featured: true, verification: ["Confirm dimensions, clearance and power needs."] }),
+  bounce("palm-13x13", "Palm", "bh-palm", { verification: ["Confirm dimensions, clearance and power needs."] }),
+  bounce("purple-palace-13x13", "Purple Palace", "bh-purple-palace", { verification: ["Confirm dimensions, clearance and power needs."] }),
   bounce("lit-castle-13x13", "The Lit Castle", "bh-lit-castle", {
     name: { en: "13×13 The Lit Castle Bounce House", es: "Brincolín The Lit Castle 13×13" },
-    verification: ["Need a verified photo of The Lit Castle.", "Confirm dimensions, clearance and power needs."],
+    verification: ["Confirm dimensions, clearance and power needs."],
   }),
 
   // ── Combos ───────────────────────────────────────────────
@@ -238,7 +238,7 @@ export const PRODUCTS: Product[] = [
     active: true,
     featured: true,
     sourceUrl: "https://gzmpartyrentals.com/product/mini-combo-dry-rental/",
-    verification: ["Old site filed this under the wrong category; now under Bounce & slide combos.", "Confirm the combo photos are this model.", "Confirm dimensions, clearance and power needs."],
+    verification: ["Old site filed this under the wrong category; now under Bounce & slide combos.", "Confirm the event photos/clip show this model.", "Confirm dimensions, clearance and power needs."],
   },
 
   // ── Water slides ─────────────────────────────────────────
@@ -315,6 +315,11 @@ export const PRODUCTS: Product[] = [
   // ── Heating ──────────────────────────────────────────────
   simple("heater-propane", { en: "Propane Patio Heater", es: "Calentador de patio de propano" }, "heating", 6500, { "heater-propane": 1 }, ["heater", "propane", "calentador", "propano", "calefaccion", "calefacción"], { verification: ["Confirm whether propane is included."] }),
 ];
+
+// Product shots from GZM's current listings go first on every product.
+for (const p of PRODUCTS) {
+  p.media.unshift({ kind: "photo", src: `/gzm/products/${p.slug}.jpg`, alt: { en: p.name.en, es: p.name.es }, verified: true, cutout: true, note: "Product image from GZM's current site listing." });
+}
 
 // Fill short descriptions for simple items.
 for (const p of PRODUCTS) {

@@ -5,6 +5,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer, MobileBar } from "@/components/Chrome";
+import { AddedToast } from "@/components/Shop";
 import { isLocale, LOCALES } from "@/lib/i18n";
 import { localBusinessJsonLd, pageMeta } from "@/lib/seo";
 
@@ -31,6 +32,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </main>
         <Footer />
         <MobileBar />
+        <AddedToast />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd(locale)) }} />
       </body>
     </html>

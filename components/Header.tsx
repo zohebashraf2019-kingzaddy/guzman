@@ -7,7 +7,6 @@ import { BUSINESS } from "@/lib/business";
 import { CATEGORIES } from "@/lib/catalog";
 import { useCart, useHydrated } from "@/lib/store";
 import { Logo } from "./Brand";
-import { Illustration } from "./Illustration";
 import { lp, useCatalog, useLocale, useT } from "./hooks";
 
 export function LangSwitch({ className = "" }: { className?: string }) {
@@ -139,8 +138,8 @@ export function Header() {
                     {CATEGORIES.map((c) => (
                       <li key={c.id}>
                         <Link href={c.id === "packages" ? lp(l, "/packages") : lp(l, `/rentals?cat=${c.id}`)} className="group flex items-center gap-3 rounded-2xl p-2 hover:bg-ivory">
-                          <span className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-ivory">
-                            {c.image ? <img src={c.image} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Illustration category={c.id} className="h-full w-full" />}
+                          <span className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-white">
+                            <img src={c.thumb} alt="" className="h-full w-full bg-white object-contain p-1" loading="lazy" />
                           </span>
                           <span>
                             <span className="block font-semibold group-hover:underline">{c.name[l]}</span>
@@ -180,7 +179,8 @@ export function Header() {
               <ul className="grid grid-cols-2 gap-2">
                 {CATEGORIES.map((c) => (
                   <li key={c.id}>
-                    <Link href={c.id === "packages" ? lp(l, "/packages") : lp(l, `/rentals?cat=${c.id}`)} className="flex min-h-[48px] items-center rounded-xl bg-ivory px-3 font-semibold">
+                    <Link href={c.id === "packages" ? lp(l, "/packages") : lp(l, `/rentals?cat=${c.id}`)} className="flex min-h-[56px] items-center gap-2 rounded-xl bg-ivory p-1.5 pr-3 font-semibold">
+                      <img src={c.thumb} alt="" className="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-0.5" loading="lazy" />
                       {c.name[l]}
                     </Link>
                   </li>
