@@ -7,7 +7,8 @@ export function Logo({ className = "w-[112px]", priority = false }: { className?
       alt="GZM Party Rentals"
       width={611}
       height={465}
-      className={`block h-auto ${className}`}
+      draggable={false}
+      className={`pointer-events-none block h-auto select-none ${className}`}
       fetchPriority={priority ? "high" : "auto"}
     />
   );

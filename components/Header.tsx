@@ -105,7 +105,8 @@ export function Header() {
           <Link
             href={lp(l)}
             scroll
-            className="shrink-0"
+            draggable={false}
+            className="-ml-2 flex h-[72px] shrink-0 cursor-pointer items-center rounded-xl px-2 hover:bg-ivory/70"
             aria-label={`GZM Party Rentals — ${t.nav.home}`}
             onClick={(e) => {
               // Already on the homepage: Next won't navigate, so scroll back to the top ourselves.
