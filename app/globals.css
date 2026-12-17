@@ -44,9 +44,6 @@ body { background: #fff; color: var(--ink); font-family: "DM Sans Variable", sys
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Logo crop: hides the screenshot's bottom rule and extra whitespace without touching the lettering. */
-.logo-crop { position: relative; overflow: hidden; aspect-ratio: 628 / 480; }
-.logo-crop img { position: absolute; width: 130.57%; max-width: none; left: -10.51%; top: -10.42%; height: auto; }
 
 @media print {
   header, footer, nav, .no-print, .mobile-bar { display: none !important; }

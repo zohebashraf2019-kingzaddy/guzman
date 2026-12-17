@@ -55,7 +55,7 @@ export function Footer() {
       <TentDivider tone="gold" className="pt-10" />
       <div className="wrap grid gap-10 py-10 md:grid-cols-4">
         <div>
-          <div className="inline-block rounded-2xl bg-white p-2"><Logo className="w-[120px]" /></div>
+          <Link href={lp(l)} aria-label="GZM Party Rentals" onClick={(e) => { if (window.location.pathname.replace(/\/$/, "") === `/${l}`) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); } }} className="inline-block"><Logo className="w-[140px]" /></Link>
           <p className="mt-4 text-ivory/80">{t.footer.area}</p>
           <p className="mt-1 text-ivory/80" lang="es">Hablamos español</p>
         </div>

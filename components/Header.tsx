@@ -102,8 +102,21 @@ export function Header() {
       {/* Masthead */}
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/95 backdrop-blur-sm supports-[backdrop-filter]:bg-white/90">
         <div className="wrap flex h-[72px] items-center justify-between gap-4">
-          <Link href={lp(l)} className="shrink-0" aria-label={`GZM Party Rentals — ${t.nav.home}`}>
-            <Logo className="w-[92px] sm:w-[104px]" priority />
+          <Link
+            href={lp(l)}
+            scroll
+            className="shrink-0"
+            aria-label={`GZM Party Rentals — ${t.nav.home}`}
+            onClick={(e) => {
+              // Already on the homepage: Next won't navigate, so scroll back to the top ourselves.
+              if (window.location.pathname.replace(/\/$/, "") === lp(l)) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+              setMobile(false);
+            }}
+          >
+            <Logo className="w-[84px] sm:w-[96px]" priority />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             <div ref={megaRef} className="relative">

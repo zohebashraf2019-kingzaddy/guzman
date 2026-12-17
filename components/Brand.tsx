@@ -1,9 +1,15 @@
 /* eslint-disable @next/next/no-img-element */
+/** Original castle logo, cut out on a transparent background so it sits on white or black without a box. */
 export function Logo({ className = "w-[112px]", priority = false }: { className?: string; priority?: boolean }) {
   return (
-    <span className={`logo-crop block ${className}`}>
-      <img src="/gzm/logo.png" alt="GZM Party Rentals" width={820} height={612} fetchPriority={priority ? "high" : "auto"} />
-    </span>
+    <img
+      src="/gzm/logo-clean.png"
+      alt="GZM Party Rentals"
+      width={611}
+      height={465}
+      className={`block h-auto ${className}`}
+      fetchPriority={priority ? "high" : "auto"}
+    />
   );
 }
 
