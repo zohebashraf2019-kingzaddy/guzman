@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { TentDivider } from "@/components/Brand";
+import { HeroBalloons } from "@/components/HeroBalloons";
 import { HeroMedia, PlannerBar, SetupFeature, VideoClip } from "@/components/Home";
 import { PopularRentals } from "@/components/Lists";
 import { BUSINESS, smsHref } from "@/lib/business";
@@ -21,7 +22,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       {/* Hero */}
       <section className="grid grid-cols-1 lg:min-h-[620px] lg:grid-cols-[1.02fr_1fr] [&>*]:min-w-0">
-        <div className="on-dark flex flex-col justify-center bg-ink px-5 py-10 text-ivory sm:px-10 lg:py-16 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-12">
+        <div className="on-dark relative flex flex-col justify-center overflow-hidden bg-ink px-5 py-10 text-ivory sm:px-10 lg:py-16 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-12">
+          <HeroBalloons />
+          <div className="relative z-[1]">
           <p className="text-sm font-semibold tracking-wide text-gold">{t.hero.kicker}</p>
           <h1 className="h-display mt-4 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
             {t.hero.h1a}
@@ -37,6 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p className="mt-6 text-sm text-ivory/70">
             {t.strip.area} · <a className="font-semibold text-gold underline-offset-2 hover:underline" href={BUSINESS.tel}>{BUSINESS.phoneDisplay}</a>
           </p>
+          </div>
         </div>
         <div className="aspect-[4/3] lg:aspect-auto">
           <HeroMedia />
