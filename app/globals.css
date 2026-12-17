@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #100e0a;
+  --char: #211e19;
+  --gold: #ffcb38;
+  --ivory: #fffaef;
+  --bronze: #805311;
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+body { background: #fff; color: var(--ink); font-family: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+:focus-visible { outline: 3px solid var(--bronze); outline-offset: 2px; border-radius: 6px; }
+.on-dark :focus-visible, .bg-ink :focus-visible, .bg-char :focus-visible { outline-color: var(--gold); }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-gold { @apply btn bg-gold text-ink hover:bg-[#ffd866]; }
+  .btn-dark { @apply btn bg-ink text-ivory hover:bg-char; }
+  .btn-line { @apply btn border-2 border-ink text-ink hover:bg-ink hover:text-ivory; }
+  .btn-line-light { @apply btn border-2 border-ivory/80 text-ivory hover:bg-ivory hover:text-ink; }
+  .chip { @apply inline-flex min-h-[44px] items-center rounded-full border border-ink/20 bg-white px-4 text-sm font-medium hover:border-ink; }
+  .chip[aria-pressed="true"], .chip[aria-checked="true"] { @apply border-ink bg-ink text-ivory; }
+  .field { @apply block w-full min-h-[44px] rounded-xl border border-ink/25 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink/45 focus:border-ink; }
+  .field[aria-invalid="true"] { @apply border-red-700; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .err { @apply mt-1 text-sm font-medium text-red-800; }
+  .h-display { @apply font-display font-extrabold tracking-[-0.02em]; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.14em] text-bronze; }
+  .card { @apply rounded-2xl border border-ink/10 bg-white; }
+}
+
+/* Only the amount that changes animates. */
+@keyframes amt { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+.amount-anim { display: inline-block; animation: amt 260ms ease-out; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(255, 203, 56, .7); } 100% { box-shadow: 0 0 0 14px rgba(255, 203, 56, 0); } }
+.hotspot-pulse { animation: pulse-ring 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Logo crop: hides the screenshot's bottom rule and extra whitespace without touching the lettering. */
+.logo-crop { position: relative; overflow: hidden; aspect-ratio: 628 / 480; }
+.logo-crop img { position: absolute; width: 130.57%; max-width: none; left: -10.51%; top: -10.42%; height: auto; }
+
+@media print {
+  header, footer, nav, .no-print, .mobile-bar { display: none !important; }
+  body { background: #fff; }
+  .print-only { display: block !important; }
+  a { color: inherit; text-decoration: none; }
+}
+.print-only { display: none; }
