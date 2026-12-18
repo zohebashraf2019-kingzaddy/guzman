@@ -20,6 +20,7 @@ const en = {
     viewLabel: "Choose a photo", day: "Tent by day", night: "Tent at night", video: "Slide video",
     altDay: "GZM’s white high-peak tent in a backyard beside a castle bounce house",
     altNight: "GZM tent lit at night with string lights, a heater and white chairs",
+    altBanner: "GZM rainbow balloon-tower bounce house set up on the lawn of a Reno estate",
   },
   planner: { date: "Event date", where: "City or ZIP", guests: "Guests", show: "Show My Options", wherePh: "Sparks or 89431", guestsPh: "32", saved: "Saved to My Event" },
   home: {
@@ -143,6 +144,7 @@ const es: Dict = {
     viewLabel: "Elige una foto", day: "Carpa de día", night: "Carpa de noche", video: "Video de resbaladilla",
     altDay: "Carpa blanca de pico alto de GZM en un patio junto a un brincolín",
     altNight: "Carpa de GZM iluminada de noche con luces, calentador y sillas blancas",
+    altBanner: "Brincolín de torres de globo de GZM armado en el jardín de una residencia en Reno",
   },
   planner: { date: "Fecha del evento", where: "Ciudad o código postal", guests: "Invitados", show: "Ver mis opciones", wherePh: "Sparks o 89431", guestsPh: "32", saved: "Guardado en Mi evento" },
   home: {

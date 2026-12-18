@@ -52,3 +52,8 @@ body { background: #fff; color: var(--ink); font-family: "DM Sans Variable", sys
   a { color: inherit; text-decoration: none; }
 }
 .print-only { display: none; }
+
+/* Homepage banner: slow zoom on the photos. Off under reduced motion. */
+@keyframes hero-zoom { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+.hero-slide { animation: hero-zoom 16s ease-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .hero-slide { animation: none; } }

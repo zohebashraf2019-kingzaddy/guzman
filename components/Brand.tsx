@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
-/** Original castle logo, cut out on a transparent background so it sits on white or black without a box. */
+/** Gold castle logo (2026 rebrand), transparent background so it sits on light or dark without a box. */
 export function Logo({ className = "w-[112px]", priority = false }: { className?: string; priority?: boolean }) {
   return (
     <img
-      src="/gzm/logo-clean.png"
+      src="/gzm/logo-gold.png"
       alt="GZM Party Rentals"
-      width={611}
-      height={465}
+      width={720}
+      height={562}
       draggable={false}
       className={`pointer-events-none block h-auto select-none ${className}`}
       fetchPriority={priority ? "high" : "auto"}

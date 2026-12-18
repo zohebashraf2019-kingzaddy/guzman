@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { TentDivider } from "@/components/Brand";
 import { HeroBalloons } from "@/components/HeroBalloons";
-import { HeroMedia, PlannerBar, SetupFeature, VideoClip } from "@/components/Home";
+import { HeroBanner } from "@/components/HeroBanner";
+import { PlannerBar, SetupFeature, VideoClip } from "@/components/Home";
 import { PopularRentals } from "@/components/Lists";
 import { BUSINESS, smsHref } from "@/lib/business";
 import { CATEGORIES } from "@/lib/catalog";
@@ -20,30 +21,30 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      {/* Hero */}
-      <section className="grid grid-cols-1 lg:min-h-[620px] lg:grid-cols-[1.02fr_1fr] [&>*]:min-w-0">
-        <div className="on-dark relative flex flex-col justify-center overflow-hidden bg-ink px-5 py-10 text-ivory sm:px-10 lg:py-16 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-12">
-          <HeroBalloons />
-          <div className="relative z-[1]">
-          <p className="text-sm font-semibold tracking-wide text-gold">{t.hero.kicker}</p>
-          <h1 className="h-display mt-4 text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
+      {/* Hero: full-width photo banner */}
+      <section className="on-dark relative isolate flex min-h-[560px] items-center overflow-hidden text-ivory sm:min-h-[620px] lg:min-h-[min(86vh,760px)]">
+        <HeroBanner alt={t.hero.altBanner} />
+        <HeroBalloons count={5} />
+        <div className="wrap relative z-[1] py-16 text-center sm:py-20">
+          <p className="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+            <span className="h-px w-8 bg-gold/70" aria-hidden="true" />
+            {t.hero.kicker}
+            <span className="h-px w-8 bg-gold/70" aria-hidden="true" />
+          </p>
+          <h1 className="h-display mx-auto mt-5 max-w-4xl text-[2.6rem] leading-[1.04] drop-shadow-[0_2px_18px_rgba(0,0,0,.55)] sm:text-6xl lg:text-[4.6rem]">
             {t.hero.h1a}
             <br />
             {t.hero.h1b} <span className="text-gold">{t.hero.h1c}</span>
             {t.hero.h1d}
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-ivory/85">{t.hero.sub}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={p("/plan")} className="btn-gold text-lg">{t.hero.build}</Link>
-            <Link href={p("/rentals")} className="btn-line-light text-lg">{t.hero.browse}</Link>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-ivory/90 drop-shadow-[0_1px_10px_rgba(0,0,0,.6)] sm:text-xl">{t.hero.sub}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href={p("/plan")} className="btn-gold text-lg shadow-lg shadow-black/30">{t.hero.build}</Link>
+            <Link href={p("/rentals")} className="btn-line-light bg-ink/30 text-lg backdrop-blur-sm">{t.hero.browse}</Link>
           </div>
-          <p className="mt-6 text-sm text-ivory/70">
-            {t.strip.area} · <a className="font-semibold text-gold underline-offset-2 hover:underline" href={BUSINESS.tel}>{BUSINESS.phoneDisplay}</a>
+          <p className="mt-7 text-sm text-ivory/80">
+            {t.strip.area} · <a className="whitespace-nowrap font-semibold text-gold underline-offset-2 hover:underline" href={BUSINESS.tel}>{BUSINESS.phoneDisplay}</a>
           </p>
-          </div>
-        </div>
-        <div className="aspect-[4/3] lg:aspect-auto">
-          <HeroMedia />
         </div>
       </section>
       <PlannerBar />

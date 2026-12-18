@@ -116,7 +116,7 @@ export function Header() {
               setMobile(false);
             }}
           >
-            <Logo className="w-[84px] sm:w-[96px]" priority />
+            <Logo className="w-[72px] sm:w-[78px]" priority />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             <div ref={megaRef} className="relative">
