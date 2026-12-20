@@ -62,6 +62,7 @@ const en = {
     forDate: "Planning for {date}", forGuests: "{n} guests", noDate: "Add your date to plan", changeDate: "Change", from: "From", details: "Details",
     add: "Add to My Event", added: "Added", qty: "Quantity", choose: "Choose an option first", ask: "Ask GZM",
     colorPref: "Color preference (GZM confirms)", colorPh: "e.g. white, gold",
+    banner: "Cartoon character banner (optional, no extra cost)", bannerPh: "Which character? e.g. superheroes, princesses", bannerHint: "Full character list coming soon. GZM confirms what’s available for your date.",
     showResults: "Show results",
   },
   product: {
@@ -194,6 +195,7 @@ const es: Dict = {
     forDate: "Planeando para el {date}", forGuests: "{n} invitados", noDate: "Agrega tu fecha", changeDate: "Cambiar", from: "Desde", details: "Detalles",
     add: "Agregar a Mi evento", added: "Agregado", qty: "Cantidad", choose: "Primero elige una opción", ask: "Pregunta a GZM",
     colorPref: "Color preferido (GZM lo confirma)", colorPh: "p. ej. blanco, dorado",
+    banner: "Banner de personaje de caricatura (opcional, sin costo extra)", bannerPh: "¿Qué personaje? p. ej. superhéroes, princesas", bannerHint: "Pronto tendremos la lista completa de personajes. GZM confirma lo disponible para tu fecha.",
     showResults: "Ver resultados",
   },
   product: {

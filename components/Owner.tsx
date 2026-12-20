@@ -125,7 +125,7 @@ function RequestDetail({ r }: { r: DemoRequest }) {
           const opt = p?.variant?.options.find((o) => o.id === x.options?.[p.variant!.id]);
           return (
             <li key={x.key} className="flex justify-between gap-3 py-1.5">
-              <span>{x.qty} × {p?.name.en}{opt ? ` — ${opt.label.en}` : ""}{x.colorPref ? ` [color pref: ${x.colorPref}]` : ""}</span>
+              <span>{x.qty} × {p?.name.en}{opt ? ` — ${opt.label.en}` : ""}{x.colorPref ? ` [${p?.bannerOption ? "character banner" : "color pref"}: ${x.colorPref}]` : ""}</span>
               <span className="font-semibold">{formatUSD(lineTotalCents(x, overrides))}</span>
             </li>
           );
@@ -212,7 +212,7 @@ function Checklist({ r }: { r: DemoRequest }) {
           </section>
         );
       })}
-      {r.lines.some((x) => x.colorPref) && <p className="mt-3 text-sm">Color preferences: {r.lines.filter((x) => x.colorPref).map((x) => `${productBySlug(x.slug)?.name.en}: ${x.colorPref}`).join("; ")}</p>}
+      {r.lines.some((x) => x.colorPref) && <p className="mt-3 text-sm">Customer preferences (color / character banner): {r.lines.filter((x) => x.colorPref).map((x) => `${productBySlug(x.slug)?.name.en}: ${x.colorPref}`).join("; ")}</p>}
       <p className="mt-4 text-sm text-ink/60">Packages and table sets are expanded into physical pieces. Sample data only.</p>
     </div>
   );

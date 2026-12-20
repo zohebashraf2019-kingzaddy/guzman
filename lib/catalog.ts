@@ -42,7 +42,8 @@ export type ResourceId =
   | "combo-mini-dry"
   | "ws-dolphin-15"
   | "ws-palm-wave-16"
-  | "ws-redline-18";
+  | "ws-redline-18"
+  | "ws-tropical-double";
 
 export type SetupQuestion = "surface" | "power" | "water" | "access" | "utilities";
 
@@ -70,6 +71,8 @@ export type Product = {
   };
   /** Color unknown: collect a preference that GZM confirms later. */
   colorPreference?: boolean;
+  /** Free cartoon-character banner option for jumpers. Stored in the line note (colorPref). */
+  bannerOption?: boolean;
   /** Unit size as named. Clearance is never derived from it. */
   unitSize?: L10n;
   setupQuestions: SetupQuestion[];
@@ -115,6 +118,7 @@ const bounce = (slug: string, model: string, res: ResourceId, extra: Partial<Pro
   setupQuestions: ["surface", "power", "access"],
   media: [],
   keywords: ["bounce", "bounce house", "jumper", "castle", "inflatable", "brincolin", "brincolín", "brincolines", "inflable", "castillo", model.toLowerCase()],
+  bannerOption: true,
   active: true,
   verification: ["Confirm exact dimensions, recommended clearance, power needs and age/occupancy guidance from the manufacturer label."],
   ...extra,
@@ -180,6 +184,7 @@ export const PRODUCTS: Product[] = [
     },
     components: { "table-6ft": 3, "chair-plastic": 24 },
     seats: 24,
+    bannerOption: true,
     variant: {
       id: "bounceHouse",
       label: { en: "Choose your bounce house", es: "Elige tu brincolín" },
@@ -267,6 +272,7 @@ export const PRODUCTS: Product[] = [
       es: "Un brincolín con resbaladilla integrada, para usar en seco. Ideal cuando los niños quieren brincar y deslizarse sin conexión de agua.",
     },
     components: { "combo-mini-dry": 1 },
+    bannerOption: true,
     setupQuestions: ["surface", "power", "access"],
     media: [
       PHOTO("/gzm/combo-wide.jpg", "Red, blue and green castle combo with a slide, set up indoors", "Combo castillo rojo, azul y verde con resbaladilla, armado bajo techo", false, "Two angles of one inflatable; confirm it is the Mini Combo Dry."),
@@ -290,6 +296,25 @@ export const PRODUCTS: Product[] = [
   }),
   slide("palm-wave-16", 16, "Palm Wave", "ws-palm-wave-16", 26000, { sourceUrl: "https://gzmpartyrentals.com/product/palm-wave-water-slide-16ft-rental/" }),
   slide("redline-rapids-18", 18, "Redline Rapids", "ws-redline-18", 30000, { sourceUrl: "https://gzmpartyrentals.com/product/redline-rapids-water-slide-18ft-rental/" }),
+  {
+    slug: "tropical-double-slide",
+    name: { en: "Tropical Double Lane Water Slide", es: "Resbaladilla de agua tropical de doble carril" },
+    category: "water-slides",
+    priceCents: 32500,
+    unit: ONE_DAY,
+    description: {
+      en: "GZM’s newest slide: two side-by-side lanes so guests can race to the splash pool. Tell us about water access, power and the setup surface so GZM can confirm it fits.",
+      es: "La resbaladilla más nueva de GZM: dos carriles lado a lado para que los invitados compitan hasta la alberca. Cuéntanos del acceso al agua, la electricidad y la superficie para que GZM confirme que cabe.",
+    },
+    components: { "ws-tropical-double": 1 },
+    unitSize: { en: "Measurements coming soon — GZM confirms before your date", es: "Medidas próximamente — GZM las confirma antes de tu fecha" },
+    setupQuestions: ["surface", "power", "water", "access"],
+    media: [],
+    keywords: ["water slide", "slide", "double", "dual", "lane", "tropical", "water", "summer", "resbaladilla", "doble", "agua", "inflable"],
+    active: true,
+    featured: true,
+    verification: ["New slide, Dec 2026. $325 is a temporary price per GZM.", "Measurements, clearance, water and power requirements pending from GZM."],
+  },
 
   // ── Tents ────────────────────────────────────────────────
   {
@@ -403,6 +428,7 @@ export const RESOURCES: Record<ResourceId, L10n> = {
   "ws-dolphin-15": { en: "Dolphin water slide 15 ft", es: "Resbaladilla Dolphin 15 pies" },
   "ws-palm-wave-16": { en: "Palm Wave water slide 16 ft", es: "Resbaladilla Palm Wave 16 pies" },
   "ws-redline-18": { en: "Redline Rapids water slide 18 ft", es: "Resbaladilla Redline Rapids 18 pies" },
+  "ws-tropical-double": { en: "Tropical double lane water slide", es: "Resbaladilla tropical de doble carril" },
 };
 
 /** Groups for the delivery checklist. */
@@ -410,7 +436,7 @@ export const RESOURCE_GROUPS: { id: string; name: L10n; items: ResourceId[] }[] 
   { id: "tents", name: { en: "Tent & lighting", es: "Carpa e iluminación" }, items: ["tent-20x20", "tent-sidewalls", "string-lights", "heater-propane", "umbrella-9ft"] },
   { id: "tables", name: { en: "Tables", es: "Mesas" }, items: ["table-6ft", "table-8ft", "table-60round", "table-cocktail"] },
   { id: "chairs", name: { en: "Chairs", es: "Sillas" }, items: ["chair-plastic", "chair-resin"] },
-  { id: "inflatables", name: { en: "Inflatables", es: "Inflables" }, items: ["bh-circus", "bh-palm", "bh-purple-palace", "bh-lit-castle", "combo-mini-dry", "ws-dolphin-15", "ws-palm-wave-16", "ws-redline-18"] },
+  { id: "inflatables", name: { en: "Inflatables", es: "Inflables" }, items: ["bh-circus", "bh-palm", "bh-purple-palace", "bh-lit-castle", "combo-mini-dry", "ws-dolphin-15", "ws-palm-wave-16", "ws-redline-18", "ws-tropical-double"] },
   { id: "soft", name: { en: "Linens & covers", es: "Manteles y fundas" }, items: ["linen-cocktail", "linen-rect", "cover-banquet", "band-gold"] },
   { id: "other", name: { en: "Other", es: "Otros" }, items: ["cooler", "generator"] },
 ];
@@ -426,7 +452,8 @@ export const ALTERNATIVES: Partial<Record<ResourceId, ResourceId[]>> = {
   "bh-palm": ["bh-circus", "bh-purple-palace", "bh-lit-castle"],
   "bh-purple-palace": ["bh-circus", "bh-palm", "bh-lit-castle"],
   "bh-lit-castle": ["bh-circus", "bh-palm", "bh-purple-palace"],
-  "ws-dolphin-15": ["ws-palm-wave-16", "ws-redline-18"],
+  "ws-dolphin-15": ["ws-palm-wave-16", "ws-redline-18", "ws-tropical-double"],
+  "ws-tropical-double": ["ws-redline-18", "ws-palm-wave-16", "ws-dolphin-15"],
   "ws-palm-wave-16": ["ws-dolphin-15", "ws-redline-18"],
   "ws-redline-18": ["ws-dolphin-15", "ws-palm-wave-16"],
 };
@@ -458,6 +485,7 @@ export const SAMPLE_STOCK: Record<ResourceId, number | null> = {
   "ws-dolphin-15": 1,
   "ws-palm-wave-16": 1,
   "ws-redline-18": 1,
+  "ws-tropical-double": 1,
 };
 
 export const productBySlug = (slug: string) => PRODUCTS.find((p) => p.slug === slug);

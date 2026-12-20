@@ -29,7 +29,7 @@ export function summaryText(e: EventInfo, lines: CartLine[], l: Locale, o?: Pric
   const rows = lines.map((x) => {
     const p = effectiveProduct(x.slug, o)!;
     const opt = p.variant ? p.variant.options.find((v) => v.id === x.options?.[p.variant!.id]) : undefined;
-    return `• ${x.qty} × ${p.name[l]}${opt ? ` (${opt.label[l]})` : ""}${x.colorPref ? ` [${x.colorPref}]` : ""} — ${formatUSD(lineTotalCents(x, o), l)}`;
+    return `• ${x.qty} × ${p.name[l]}${opt ? ` (${opt.label[l]})` : ""}${x.colorPref ? ` [${p.bannerOption ? "Banner: " : ""}${x.colorPref}]` : ""} — ${formatUSD(lineTotalCents(x, o), l)}`;
   });
   return [
     `GZM Party Rentals — ${t.cart.estimateTitle}`,
@@ -86,10 +86,10 @@ export function CartLines({ editable = true }: { editable?: boolean }) {
                     ))}
                 </ul>
               )}
-              {p.colorPreference && (
+              {(p.colorPreference || p.bannerOption) && (
                 <label className="mt-2 block text-sm">
-                  <span className="font-semibold">{t.rentals.colorPref}</span>
-                  <input className="field mt-1 !min-h-[44px]" value={x.colorPref ?? ""} placeholder={t.rentals.colorPh} onChange={(e) => setColor(x.key, e.target.value)} disabled={!editable} maxLength={60} />
+                  <span className="font-semibold">{p.bannerOption ? t.rentals.banner : t.rentals.colorPref}</span>
+                  <input className="field mt-1 !min-h-[44px]" value={x.colorPref ?? ""} placeholder={p.bannerOption ? t.rentals.bannerPh : t.rentals.colorPh} onChange={(e) => setColor(x.key, e.target.value)} disabled={!editable} maxLength={60} />
                 </label>
               )}
               {editable && (

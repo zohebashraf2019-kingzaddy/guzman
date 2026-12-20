@@ -81,10 +81,11 @@ export function AddToEvent({ p, compact = false }: { p: Product; compact?: boole
           {err && <p id={`${gid}-e`} className="err" role="alert">{t.rentals.choose}</p>}
         </fieldset>
       )}
-      {p.colorPreference && !compact && (
+      {((p.colorPreference && !compact) || p.bannerOption) && (
         <div>
-          <label htmlFor={`${gid}-c`} className="label">{t.rentals.colorPref}</label>
-          <input id={`${gid}-c`} className="field" value={color} onChange={(e) => setColor(e.target.value)} placeholder={t.rentals.colorPh} maxLength={60} />
+          <label htmlFor={`${gid}-c`} className="label">{p.bannerOption ? t.rentals.banner : t.rentals.colorPref}</label>
+          <input id={`${gid}-c`} className="field" value={color} onChange={(e) => setColor(e.target.value)} placeholder={p.bannerOption ? t.rentals.bannerPh : t.rentals.colorPh} maxLength={60} aria-describedby={p.bannerOption ? `${gid}-bh` : undefined} />
+          {p.bannerOption && <p id={`${gid}-bh`} className="mt-1 text-xs text-ink/60">{t.rentals.bannerHint}</p>}
         </div>
       )}
       <div className="flex flex-wrap items-center gap-2">

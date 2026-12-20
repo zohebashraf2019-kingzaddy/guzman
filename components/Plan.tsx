@@ -340,7 +340,7 @@ export function PlanWizard() {
               <section>
                 <h3 className="font-display text-lg font-bold">{l === "es" ? "Inflables" : "Inflatables"}</h3>
                 <ul className="divide-y divide-ink/10">
-                  {["bounce-party-package", "circus-13x13", "palm-13x13", "purple-palace-13x13", "lit-castle-13x13", "mini-combo-dry", "dolphin-15", "palm-wave-16", "redline-rapids-18"].map((x) => <QuickRow key={x} slug={x} />)}
+                  {["bounce-party-package", "circus-13x13", "palm-13x13", "purple-palace-13x13", "lit-castle-13x13", "mini-combo-dry", "dolphin-15", "palm-wave-16", "redline-rapids-18", "tropical-double-slide"].map((x) => <QuickRow key={x} slug={x} />)}
                 </ul>
               </section>
               <section>
