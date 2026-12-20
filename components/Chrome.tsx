@@ -78,6 +78,7 @@ export function Footer() {
               ["/gallery", t.nav.gallery],
               ["/faq", t.nav.faq],
               ["/rental-policy", t.nav.policy],
+              ["/rental-agreement", t.agreement.nav],
               ["/contact", t.nav.contact],
               ["/demo/owner", t.footer.demo],
             ].map(([h, label]) => (

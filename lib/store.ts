@@ -94,11 +94,13 @@ export type ContactDraft = {
   setupNotes: string;
   notes: string;
   ack: boolean;
+  /** Typed electronic signature for the rental agreement. Memory only. */
+  signature: string;
 };
 export const useContactDraft = create<{ draft: ContactDraft; setDraft: (p: Partial<ContactDraft>) => void; reset: () => void }>((set) => ({
-  draft: { name: "", reply: "text", phone: "", email: "", language: "en", address: "", setupNotes: "", notes: "", ack: false },
+  draft: { name: "", reply: "text", phone: "", email: "", language: "en", address: "", setupNotes: "", notes: "", ack: false, signature: "" },
   setDraft: (p) => set((s) => ({ draft: { ...s.draft, ...p } })),
-  reset: () => set((s) => ({ draft: { ...s.draft, name: "", phone: "", email: "", address: "", setupNotes: "", notes: "", ack: false } })),
+  reset: () => set((s) => ({ draft: { ...s.draft, name: "", phone: "", email: "", address: "", setupNotes: "", notes: "", ack: false, signature: "" } })),
 }));
 
 /** True after the client has read localStorage. Avoids hydration mismatches. */

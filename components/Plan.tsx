@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { AGREEMENT_VERSION, signatureValid } from "@/lib/agreement";
 import { productBySlug } from "@/lib/catalog";
 import { useDemo } from "@/lib/demoStore";
 import { fmt } from "@/lib/i18n";
 import { formatUSD, subtotalCents } from "@/lib/pricing";
 import { useCart, useContactDraft, useHydrated, type EventInfo } from "@/lib/store";
 import { isPastDate, isValidISODate, nextSaturday, todayLA, toMinutes } from "@/lib/time";
+import { AgreementSign } from "./Agreement";
 import { CartLines, Totals, UndoBar, eventSummaryLines } from "./Cart";
 import { QtyStepper, SeatHelper } from "./Shop";
 import { lp, useCatalog, useLocale, useOverrides, useT } from "./hooks";
@@ -178,7 +180,8 @@ export function PlanWizard() {
     if (draft.reply === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email)) er.email = t.plan.err.email;
     if (draft.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email)) er.email = t.plan.err.email;
     if (!draft.address.trim()) er.address = t.plan.err.required;
-    if (!draft.ack) er.ack = t.plan.err.ack;
+    if (!draft.ack) er.ack = t.agreement.errAgree;
+    if (!signatureValid(draft.signature)) er.signature = t.agreement.errSign;
     return er;
   };
 
@@ -220,6 +223,7 @@ export function PlanWizard() {
       notes: draft.notes,
       setupNotes: draft.setupNotes,
       lines: lines.map((x) => ({ ...x })),
+      agreement: { signedName: draft.signature.replace(/\s+/g, " ").trim(), signedAt: Date.now(), version: AGREEMENT_VERSION },
     });
     reset();
     setDone({ ref: req.ref, id: req.id });
@@ -336,7 +340,7 @@ export function PlanWizard() {
               <section>
                 <h3 className="font-display text-lg font-bold">{l === "es" ? "Inflables" : "Inflatables"}</h3>
                 <ul className="divide-y divide-ink/10">
-                  {["circus-13x13", "palm-13x13", "purple-palace-13x13", "lit-castle-13x13", "mini-combo-dry", "dolphin-15", "palm-wave-16", "redline-rapids-18"].map((x) => <QuickRow key={x} slug={x} />)}
+                  {["bounce-party-package", "circus-13x13", "palm-13x13", "purple-palace-13x13", "lit-castle-13x13", "mini-combo-dry", "dolphin-15", "palm-wave-16", "redline-rapids-18"].map((x) => <QuickRow key={x} slug={x} />)}
                 </ul>
               </section>
               <section>
@@ -414,14 +418,14 @@ export function PlanWizard() {
                 </Field>
               </div>
               <div className="sm:col-span-2">
-                <label className="flex items-start gap-3">
-                  <input id="f-ack" type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-[#100E0A]" checked={draft.ack} onChange={(e) => setDraft({ ack: e.target.checked })} aria-invalid={!!errors.ack} aria-describedby={errors.ack ? "ack-e" : undefined} />
-                  <span>
-                    {t.form.ack}{" "}
-                    <Link href={lp(l, "/rental-policy")} target="_blank" className="font-semibold underline">{t.form.ackLink}</Link> {t.form.ack2}
-                  </span>
-                </label>
-                {errors.ack && <p id="ack-e" className="err" role="alert">{errors.ack}</p>}
+                <AgreementSign
+                  agreed={draft.ack}
+                  signature={draft.signature}
+                  onAgree={(v) => setDraft({ ack: v })}
+                  onSign={(v) => setDraft({ signature: v })}
+                  errAgree={errors.ack}
+                  errSign={errors.signature}
+                />
               </div>
               <p className="rounded-2xl bg-ivory p-3 text-sm sm:col-span-2">{t.form.demoSaved}</p>
             </div>

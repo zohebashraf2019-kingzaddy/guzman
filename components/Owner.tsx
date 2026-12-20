@@ -111,6 +111,11 @@ function RequestDetail({ r }: { r: DemoRequest }) {
         <div><dt className="font-semibold">Setting / surface</dt><dd>{r.setting ?? "—"} · {r.surface ?? "—"}</dd></div>
         {r.status === "hold" && r.holdExpiresAt && <div><dt className="font-semibold">Hold expires</dt><dd>{new Date(r.holdExpiresAt).toLocaleString("en-US", { timeZone: "America/Los_Angeles" })} ({holdHours}h rule)</dd></div>}
       </dl>
+      {r.agreement && (
+        <p className="mt-3 rounded-xl border border-green-700/30 bg-green-50 p-3 text-sm text-green-900">
+          ✓ Rental Agreement signed electronically by <strong>{r.agreement.signedName}</strong> on {new Date(r.agreement.signedAt).toLocaleString("en-US", { timeZone: "America/Los_Angeles" })} (version {r.agreement.version})
+        </p>
+      )}
       {(r.notes || r.setupNotes) && <p className="mt-3 rounded-xl bg-ivory p-3 text-sm">{[r.setupNotes, r.notes].filter(Boolean).join(" — ")}</p>}
 
       <h3 className="mt-5 font-semibold">Items</h3>

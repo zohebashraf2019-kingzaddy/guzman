@@ -9,7 +9,7 @@ const en = {
   },
   strip: { family: "Family-owned in Reno, NV", area: "Serving Reno, Sparks & Northern Nevada", spanish: "Hablamos español", call: "Call" },
   nav: {
-    rentals: "Rentals", packages: "Packages", gallery: "Gallery", faq: "FAQ", policy: "Rental Policy", contact: "Contact", myEvent: "My Event",
+    rentals: "Rentals", packages: "Packages & Deals", gallery: "Gallery", faq: "FAQ", policy: "Rental Policy", contact: "Contact", myEvent: "My Event",
     menu: "Menu", close: "Close", allRentals: "All rentals", skip: "Skip to content", items: "items", language: "Language", text: "Text", home: "Home",
   },
   hero: {
@@ -39,7 +39,7 @@ const en = {
     smsDraft: "Hi GZM! I’m planning a party. My yard/space is about ___ and I’m expecting ___ guests.",
   },
   setup: {
-    title: "Shop this setup", sub: "Tap a number to see what’s in the GZM 20×20 Package.",
+    title: "Shop this setup", sub: "Tap a number to see what’s in the Winter Tent Package.",
     example: "Example photo from a GZM event. Sidewalls, fire pit and decor are not part of the package.",
     hotspots: {
       tent: { t: "20×20 high-peak tent", d: "One white high-peak tent, included in the package." },
@@ -77,7 +77,7 @@ const en = {
     included: "What’s included", illustration: "Illustration — GZM will add a photo of this exact item.",
   },
   cart: {
-    title: "My Event", empty: "Your event is empty.", emptySub: "Start with the 20×20 Package or browse rentals.",
+    title: "My Event", empty: "Your event is empty.", emptySub: "Start with a package deal or browse rentals.",
     subtotal: "Estimated equipment subtotal", remove: "Remove", removed: "{name} removed.", undo: "Undo",
     pendingTitle: "Confirmed with your final quote",
     pending: { delivery: "Delivery", setup: "Setup", pickup: "Pickup", tax: "Applicable taxes", waiver: "Damage waiver (optional)", deposit: "Required deposit" },
@@ -113,11 +113,19 @@ const en = {
   },
   contact: { title: "Tell us what you’re planning.", sub: "Call, text or send a note. Hablamos español.", direct: "Reach GZM directly", area: "Service area", areaTxt: "Reno, Sparks and Northern Nevada. Tell us your city or ZIP and we’ll confirm.", copyNum: "Copy number" },
   gallery: { title: "Gallery", sub: "Real GZM setups and event clips.", photos: "Photos", videos: "Event clips", play: "Play", pause: "Pause", full: "Full screen", muted: "Clips play without sound.", ccNote: "Captions describe what’s on screen." },
-  packages: { title: "Packages", sub: "One price for the shade, seats, light and heat.", seasonal: "Seasonal offers are confirmed by GZM directly. Ask when you request your date." },
+  packages: { title: "Packages & Deals", sub: "Bundle and save. One price for the bounce house, tent, tables and chairs your party needs.", seasonal: "Seasonal offers are confirmed by GZM directly. Ask when you request your date.", includes: "What’s included", deal: "Deal", winter: "Winter only", fullDay: "Full day rental", more: "More deals coming soon. Ask GZM about custom bundles for big events.", ask: "Ask about a custom deal", agreementNote: "Every booking includes the GZM Rental Agreement, which you read and sign before sending your request." },
   faq: { title: "Frequently asked questions", full: "Read the full rental policy" },
   policy: {
     title: "Rental Policy", updated: "Terms last updated April 7, 2026", summaryFlag: "Summary only. The legal text lives on GZM’s current site until the owner supplies the exact wording for this page.",
     original: "Read the full terms", review: "Owner review", print: "Print", contents: "Contents", spanishNote: "",
+  },
+  agreement: {
+    nav: "Rental Agreement", heading: "Rental Agreement", sub: "Read and sign before you send your request.",
+    scrollHint: "Scroll to the end of the agreement to continue.", openFull: "Open the full agreement", print: "Print",
+    agree: "I have read and agree to the GZM Party Rentals Rental Agreement.", sign: "Type your full name to sign",
+    signHint: "First and last name. This is your electronic signature.", date: "Date", signedAs: "Signed electronically by",
+    errAgree: "Please read the agreement and check the box to accept it.", errSign: "Type your first and last name to sign.",
+    pageNote: "You’ll sign this agreement in the last step of Build My Party, before your request is sent.",
   },
   footer: { rentals: "Rentals", company: "GZM", contact: "Contact", area: "Serving Reno, Sparks and Northern Nevada.", rights: "All rights reserved.", demo: "Owner demo", built: "Site preview by Nexora Digital" },
   bar: { call: "Call", text: "Text", event: "My Event" },
@@ -133,7 +141,7 @@ const es: Dict = {
   },
   strip: { family: "Negocio familiar en Reno, NV", area: "Servimos Reno, Sparks y el norte de Nevada", spanish: "Hablamos español", call: "Llamar" },
   nav: {
-    rentals: "Rentas", packages: "Paquetes", gallery: "Galería", faq: "Preguntas", policy: "Política de renta", contact: "Contacto", myEvent: "Mi evento",
+    rentals: "Rentas", packages: "Paquetes y ofertas", gallery: "Galería", faq: "Preguntas", policy: "Política de renta", contact: "Contacto", myEvent: "Mi evento",
     menu: "Menú", close: "Cerrar", allRentals: "Todas las rentas", skip: "Saltar al contenido", items: "artículos", language: "Idioma", text: "Mensaje", home: "Inicio",
   },
   hero: {
@@ -163,7 +171,7 @@ const es: Dict = {
     smsDraft: "¡Hola GZM! Estoy planeando una fiesta. Mi patio/espacio mide aprox. ___ y espero ___ invitados.",
   },
   setup: {
-    title: "Arma este montaje", sub: "Toca un número para ver qué incluye el Paquete GZM 20×20.",
+    title: "Arma este montaje", sub: "Toca un número para ver qué incluye el Paquete de invierno con carpa.",
     example: "Foto de ejemplo de un evento de GZM. Las paredes laterales, la fogata y la decoración no son parte del paquete.",
     hotspots: {
       tent: { t: "Carpa de pico alto 20×20", d: "Una carpa blanca de pico alto, incluida en el paquete." },
@@ -201,7 +209,7 @@ const es: Dict = {
     included: "Qué incluye", illustration: "Ilustración — GZM agregará una foto de este artículo exacto.",
   },
   cart: {
-    title: "Mi evento", empty: "Tu evento está vacío.", emptySub: "Empieza con el Paquete 20×20 o revisa las rentas.",
+    title: "Mi evento", empty: "Tu evento está vacío.", emptySub: "Empieza con un paquete o revisa las rentas.",
     subtotal: "Subtotal estimado del equipo", remove: "Quitar", removed: "Se quitó {name}.", undo: "Deshacer",
     pendingTitle: "Se confirma con tu cotización final",
     pending: { delivery: "Entrega", setup: "Montaje", pickup: "Recolección", tax: "Impuestos aplicables", waiver: "Cobertura de daños (opcional)", deposit: "Depósito requerido" },
@@ -237,12 +245,20 @@ const es: Dict = {
   },
   contact: { title: "Cuéntanos qué estás planeando.", sub: "Llama, manda mensaje o escríbenos. Hablamos español.", direct: "Contacta a GZM directamente", area: "Área de servicio", areaTxt: "Reno, Sparks y el norte de Nevada. Dinos tu ciudad o código postal y lo confirmamos.", copyNum: "Copiar número" },
   gallery: { title: "Galería", sub: "Montajes reales de GZM y videos de eventos.", photos: "Fotos", videos: "Videos de eventos", play: "Reproducir", pause: "Pausar", full: "Pantalla completa", muted: "Los videos se reproducen sin sonido.", ccNote: "Los subtítulos describen lo que se ve." },
-  packages: { title: "Paquetes", sub: "Un solo precio por la sombra, los asientos, la luz y el calor.", seasonal: "GZM confirma las ofertas de temporada directamente. Pregunta al solicitar tu fecha." },
+  packages: { title: "Paquetes y ofertas", sub: "Combina y ahorra. Un solo precio por el brincolín, la carpa, las mesas y las sillas que necesita tu fiesta.", seasonal: "GZM confirma las ofertas de temporada directamente. Pregunta al solicitar tu fecha.", includes: "Qué incluye", deal: "Oferta", winter: "Solo en invierno", fullDay: "Renta por día completo", more: "Pronto habrá más ofertas. Pregúntale a GZM por combos especiales para eventos grandes.", ask: "Pregunta por una oferta especial", agreementNote: "Cada reservación incluye el Contrato de renta de GZM, que lees y firmas antes de enviar tu solicitud." },
   faq: { title: "Preguntas frecuentes", full: "Leer la política de renta completa" },
   policy: {
     title: "Política de renta", updated: "Términos actualizados el 7 de abril de 2026", summaryFlag: "Solo es un resumen. El texto legal está en el sitio actual de GZM hasta que el dueño entregue la redacción exacta para esta página.",
     original: "Leer los términos completos", review: "Revisión del dueño", print: "Imprimir", contents: "Contenido",
     spanishNote: "Traducción legal al español pendiente de revisión del dueño. En caso de diferencia, aplican los términos en inglés publicados por GZM.",
+  },
+  agreement: {
+    nav: "Contrato de renta", heading: "Contrato de renta", sub: "Léelo y fírmalo antes de enviar tu solicitud.",
+    scrollHint: "Desplázate hasta el final del contrato para continuar.", openFull: "Abrir el contrato completo", print: "Imprimir",
+    agree: "Leí y acepto el Contrato de renta de GZM Party Rentals.", sign: "Escribe tu nombre completo para firmar",
+    signHint: "Nombre y apellido. Esta es tu firma electrónica.", date: "Fecha", signedAs: "Firmado electrónicamente por",
+    errAgree: "Lee el contrato y marca la casilla para aceptarlo.", errSign: "Escribe tu nombre y apellido para firmar.",
+    pageNote: "Firmarás este contrato en el último paso de Arma mi fiesta, antes de enviar tu solicitud.",
   },
   footer: { rentals: "Rentas", company: "GZM", contact: "Contacto", area: "Servimos Reno, Sparks y el norte de Nevada.", rights: "Todos los derechos reservados.", demo: "Demo del dueño", built: "Vista previa del sitio por Nexora Digital" },
   bar: { call: "Llamar", text: "Mensaje", event: "Mi evento" },

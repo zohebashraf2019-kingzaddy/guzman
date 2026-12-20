@@ -56,7 +56,7 @@ describe("pricing (acceptance walkthrough)", () => {
   it("sets combine with loose items", () => {
     const n = expandLines([{ key: "s", slug: "set-rect-8", qty: 2 }, { key: "c", slug: "chair-white-plastic", qty: 3 }]);
     expect(n["chair-plastic"]).toBe(19);
-    expect(n["table-8ft"]).toBe(2);
+    expect(n["table-6ft"]).toBe(2);
   });
 });
 
@@ -106,5 +106,19 @@ describe("time", () => {
     expect(isPastDate("2026-12-17", now)).toBe(false);
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
     expect(weekday(nextSaturday(now))).toBe(6);
+  });
+
+  it("Package 1 is $170 and adds the chosen bounce house", () => {
+    const line: CartLine = { key: "p1", slug: "bounce-party-package", qty: 1, options: { bounceHouse: "palm" } };
+    expect(subtotalCents([line])).toBe(17000);
+    const n = expandLines([line]);
+    expect(n["bh-palm"]).toBe(1);
+    expect(n["table-6ft"]).toBe(3);
+    expect(n["chair-plastic"]).toBe(24);
+  });
+  it("Package 2 winter includes sidewalls", () => {
+    const n = expandLines([{ key: "p2", slug: "gzm-20x20-package", qty: 1, options: { tableStyle: "rect" } }]);
+    expect(n["tent-sidewalls"]).toBe(1);
+    expect(n["heater-propane"]).toBe(1);
   });
 });

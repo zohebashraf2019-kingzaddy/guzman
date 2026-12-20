@@ -19,6 +19,7 @@ export type CategoryId =
 /** Physical items that are counted in inventory. Sets and packages expand into these. */
 export type ResourceId =
   | "tent-20x20"
+  | "tent-sidewalls"
   | "string-lights"
   | "heater-propane"
   | "chair-plastic"
@@ -63,7 +64,7 @@ export type Product = {
   seats?: number;
   /** Required choice. Only used where the brief defines one. */
   variant?: {
-    id: "tableStyle";
+    id: "tableStyle" | "bounceHouse";
     label: L10n;
     options: { id: string; label: L10n; extraCents: number; perPackage: true; replaces?: Partial<Record<ResourceId, number>>; adds?: Partial<Record<ResourceId, number>> }[];
   };
@@ -76,13 +77,15 @@ export type Product = {
   keywords: string[];
   active: boolean;
   featured?: boolean;
+  /** Seasonal availability shown as a badge, e.g. "Winter only". */
+  season?: L10n;
   /** Old site URL used for matching media and details. */
   sourceUrl?: string;
   verification: string[];
 };
 
 export const CATEGORIES: { id: CategoryId; name: L10n; blurb: L10n; image?: string; thumb: string }[] = [
-  { id: "packages", name: { en: "Packages", es: "Paquetes" }, blurb: { en: "Tent, seating, lights and heat together", es: "Carpa, asientos, luces y calentador juntos" }, thumb: "/gzm/products/gzm-20x20-package.jpg", image: "/gzm/tent-night.jpg" },
+  { id: "packages", name: { en: "Packages & Deals", es: "Paquetes y ofertas" }, blurb: { en: "Bundles that save on bounce houses, tents and seating", es: "Combos que ahorran en brincolines, carpas y asientos" }, thumb: "/gzm/products/gzm-20x20-package.jpg", image: "/gzm/tent-night.jpg" },
   { id: "bounce-houses", name: { en: "Bounce houses", es: "Brincolines" }, blurb: { en: "13×13 castles for the backyard", es: "Castillos de 13×13 para el patio" }, thumb: "/gzm/products/purple-palace-13x13.jpg", image: "/gzm/castle.jpg" },
   { id: "combos", name: { en: "Bounce & slide combos", es: "Combos con resbaladilla" }, blurb: { en: "Jump and slide in one unit", es: "Brincar y deslizarse en uno" }, thumb: "/gzm/products/mini-combo-dry.jpg", image: "/gzm/combo-wide.jpg" },
   { id: "water-slides", name: { en: "Water slides", es: "Resbaladillas de agua" }, blurb: { en: "15 to 18 ft for summer", es: "De 15 a 18 pies para el verano" }, thumb: "/gzm/products/dolphin-15.jpg", image: "/gzm/video/dolphin-poster.jpg" },
@@ -94,6 +97,7 @@ export const CATEGORIES: { id: CategoryId; name: L10n; blurb: L10n; image?: stri
 ];
 
 const ONE_DAY: L10n = { en: "per day", es: "por día" };
+const FULL_DAY: L10n = { en: "full day rental", es: "renta por día completo" };
 const EACH: L10n = { en: "each, per day", es: "c/u, por día" };
 
 const bounce = (slug: string, model: string, res: ResourceId, extra: Partial<Product> = {}): Product => ({
@@ -165,16 +169,49 @@ const PHOTO = (src: string, en: string, es: string, verified: boolean, note?: st
 export const PRODUCTS: Product[] = [
   // ── Packages ─────────────────────────────────────────────
   {
+    slug: "bounce-party-package",
+    name: { en: "Package 1 · Bounce House Party", es: "Paquete 1 · Fiesta con brincolín" },
+    category: "packages",
+    priceCents: 17000,
+    unit: FULL_DAY,
+    description: {
+      en: "Any 13×13 bounce house of your choice, three 6 ft rectangular tables and 24 white plastic chairs, for one full day.",
+      es: "Cualquier brincolín de 13×13 que elijas, tres mesas rectangulares de 6 pies y 24 sillas blancas de plástico, por un día completo.",
+    },
+    components: { "table-6ft": 3, "chair-plastic": 24 },
+    seats: 24,
+    variant: {
+      id: "bounceHouse",
+      label: { en: "Choose your bounce house", es: "Elige tu brincolín" },
+      options: (
+        [
+          ["circus", "Circus", "bh-circus"],
+          ["palm", "Palm", "bh-palm"],
+          ["purple-palace", "Purple Palace", "bh-purple-palace"],
+          ["lit-castle", "The Lit Castle", "bh-lit-castle"],
+        ] as [string, string, ResourceId][]
+      ).map(([id, name, res]) => ({ id, label: { en: `${name} 13×13`, es: `${name} 13×13` }, extraCents: 0, perPackage: true as const, adds: { [res]: 1 } })),
+    },
+    unitSize: { en: "Bounce house: 13 × 13 ft (as named)", es: "Brincolín: 13 × 13 pies (según el nombre)" },
+    setupQuestions: ["surface", "power", "access"],
+    media: [PHOTO("/gzm/castle.jpg", "Castle bounce house set up in a backyard", "Brincolín castillo armado en un patio", true, "Example bounce house; customer picks any 13×13.")],
+    keywords: ["package", "paquete", "deal", "oferta", "bounce", "bounce house", "brincolin", "brincolín", "brincolines", "tables", "mesas", "chairs", "sillas", "party", "fiesta"],
+    active: true,
+    featured: true,
+    verification: ["Package 1 price and contents per GZM (Dec 2026).", "Table length not stated; modeled as 6 ft rectangular tables — confirm."],
+  },
+  {
     slug: "gzm-20x20-package",
-    name: { en: "GZM 20×20 Package", es: "Paquete GZM 20×20" },
+    name: { en: "Package 2 · Winter Tent Package", es: "Paquete 2 · Paquete de invierno con carpa" },
     category: "packages",
     priceCents: 45000,
-    unit: { en: "one day", es: "un día" },
+    unit: FULL_DAY,
+    season: { en: "Winter only", es: "Solo en invierno" },
     description: {
-      en: "One 20×20 high-peak tent with string lights, a propane patio heater, 32 white plastic chairs and four 6 ft rectangular tables. Prefer round tables? Swap all four for 60 in rounds for $16 total.",
-      es: "Una carpa de pico alto de 20×20 con luces colgantes, un calentador de patio de propano, 32 sillas blancas de plástico y cuatro mesas rectangulares de 6 pies. ¿Prefieres mesas redondas? Cambia las cuatro por mesas redondas de 60 pulgadas por $16 en total.",
+      en: "One 20×20 commercial-grade high-peak tent with sidewalls and string lights, a propane patio heater with propane, 32 white plastic chairs and four 6 ft rectangular tables. Prefer round tables? Swap all four for 60 in rounds for $16 total.",
+      es: "Una carpa comercial de pico alto de 20×20 con paredes y luces colgantes, un calentador de patio con propano, 32 sillas blancas de plástico y cuatro mesas rectangulares de 6 pies. ¿Prefieres mesas redondas? Cambia las cuatro por mesas redondas de 60 pulgadas por $16 en total.",
     },
-    components: { "tent-20x20": 1, "string-lights": 1, "heater-propane": 1, "chair-plastic": 32, "table-6ft": 4 },
+    components: { "tent-20x20": 1, "tent-sidewalls": 1, "string-lights": 1, "heater-propane": 1, "chair-plastic": 32, "table-6ft": 4 },
     seats: 32,
     variant: {
       id: "tableStyle",
@@ -194,16 +231,16 @@ export const PRODUCTS: Product[] = [
     unitSize: { en: "Tent: 20 × 20 ft (as named)", es: "Carpa: 20 × 20 pies (según el nombre)" },
     setupQuestions: ["surface", "utilities", "access"],
     media: [
-      PHOTO("/gzm/tent-night.jpg", "GZM high-peak tent at night with string lights, a patio heater and white chairs", "Carpa de pico alto de GZM de noche con luces, calentador y sillas blancas", true, "Example setup; sidewalls and fire pit not part of the package."),
-      PHOTO("/gzm/tent-backyard.jpg", "White high-peak tent in a backyard beside a castle bounce house", "Carpa blanca de pico alto en un patio junto a un brincolín", true, "Example setup; sidewalls and bounce house are separate."),
+      PHOTO("/gzm/tent-night.jpg", "GZM high-peak tent at night with string lights, a patio heater and white chairs", "Carpa de pico alto de GZM de noche con luces, calentador y sillas blancas", true, "Example setup; fire pit not part of the package."),
+      PHOTO("/gzm/tent-backyard.jpg", "White high-peak tent with sidewalls in a backyard beside a castle bounce house", "Carpa blanca de pico alto con paredes en un patio junto a un brincolín", true, "Example setup; bounce house is separate."),
     ],
-    keywords: ["package", "paquete", "tent", "carpa", "carpas", "toldo", "chairs", "sillas", "tables", "mesas", "heater", "lights", "luces", "20x20"],
+    keywords: ["package", "paquete", "winter", "invierno", "tent", "carpa", "carpas", "toldo", "walls", "paredes", "chairs", "sillas", "tables", "mesas", "heater", "calentador", "lights", "luces", "20x20"],
     active: true,
     featured: true,
     verification: [
-      "Price, contents and $16 round-table upgrade verified on old site by Nexora.",
-      "String lights are tracked as a component only; no standalone price.",
-      "Overnight charges disabled until GZM confirms terms.",
+      "Package 2 (winter only) price and contents per GZM (Dec 2026): now includes sidewalls and propane.",
+      "Confirm which months count as winter.",
+      "Confirm the $16 round-table swap still applies.",
     ],
   },
 
@@ -284,12 +321,12 @@ export const PRODUCTS: Product[] = [
   simple("chair-white-resin", { en: "White Resin Chair", es: "Silla blanca de resina" }, "tables-chairs", 300, { "chair-resin": 1 }, ["chair", "chairs", "silla", "sillas", "resin", "resina"], { seats: 1, sourceUrl: "https://gzmpartyrentals.com/product/white-resin-chair/" }),
   simple(
     "set-rect-8",
-    { en: "Rectangular Table + 8 White Plastic Chairs", es: "Mesa rectangular + 8 sillas blancas de plástico" },
+    { en: "6 ft Rectangular Table + 8 White Plastic Chairs", es: "Mesa rectangular de 6 pies + 8 sillas blancas de plástico" },
     "tables-chairs",
     2000,
-    { "table-8ft": 1, "chair-plastic": 8 },
+    { "table-6ft": 1, "chair-plastic": 8 },
     ["set", "table", "chairs", "juego", "mesa", "sillas", "mesas"],
-    { seats: 8, featured: true, sourceUrl: "https://gzmpartyrentals.com/product/set-rectangle-table-8-white-plastic-chair/", verification: ["Table length in this set is not stated. Modeled as one 8 ft table for inventory; confirm."] },
+    { seats: 8, featured: true, sourceUrl: "https://gzmpartyrentals.com/product/set-rectangle-table-8-white-plastic-chair/", verification: ["6 ft table + 8 white plastic chairs for $20, per GZM (Dec 2026)."] },
   ),
   simple(
     "set-round-8",
@@ -340,6 +377,7 @@ export const PENDING_OFFERS = [
 
 export const RESOURCES: Record<ResourceId, L10n> = {
   "tent-20x20": { en: "20×20 high-peak tent", es: "Carpa de pico alto 20×20" },
+  "tent-sidewalls": { en: "Tent sidewalls (20×20 set)", es: "Paredes de carpa (juego 20×20)" },
   "string-lights": { en: "String lights (tent set)", es: "Luces colgantes (juego para carpa)" },
   "heater-propane": { en: "Propane patio heater", es: "Calentador de patio de propano" },
   "chair-plastic": { en: "White plastic chairs", es: "Sillas blancas de plástico" },
@@ -367,7 +405,7 @@ export const RESOURCES: Record<ResourceId, L10n> = {
 
 /** Groups for the delivery checklist. */
 export const RESOURCE_GROUPS: { id: string; name: L10n; items: ResourceId[] }[] = [
-  { id: "tents", name: { en: "Tent & lighting", es: "Carpa e iluminación" }, items: ["tent-20x20", "string-lights", "heater-propane", "umbrella-9ft"] },
+  { id: "tents", name: { en: "Tent & lighting", es: "Carpa e iluminación" }, items: ["tent-20x20", "tent-sidewalls", "string-lights", "heater-propane", "umbrella-9ft"] },
   { id: "tables", name: { en: "Tables", es: "Mesas" }, items: ["table-6ft", "table-8ft", "table-60round", "table-cocktail"] },
   { id: "chairs", name: { en: "Chairs", es: "Sillas" }, items: ["chair-plastic", "chair-resin"] },
   { id: "inflatables", name: { en: "Inflatables", es: "Inflables" }, items: ["bh-circus", "bh-palm", "bh-purple-palace", "bh-lit-castle", "combo-mini-dry", "ws-dolphin-15", "ws-palm-wave-16", "ws-redline-18"] },
@@ -394,6 +432,7 @@ export const ALTERNATIVES: Partial<Record<ResourceId, ResourceId[]>> = {
 /** Illustrative sample stock for the owner demo. null = unknown, shows "Ask GZM". */
 export const SAMPLE_STOCK: Record<ResourceId, number | null> = {
   "tent-20x20": 1,
+  "tent-sidewalls": 1,
   "string-lights": 1,
   "heater-propane": 3,
   "chair-plastic": 32,

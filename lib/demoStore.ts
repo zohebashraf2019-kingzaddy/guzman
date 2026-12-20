@@ -24,6 +24,8 @@ export type DemoRequest = BookingLike & {
   notes?: string;
   setupNotes?: string;
   depositPaid?: boolean;
+  /** Rental agreement e-signature captured at request time. */
+  agreement?: { signedName: string; signedAt: number; version: string };
   history: { at: number; text: string }[];
 };
 
