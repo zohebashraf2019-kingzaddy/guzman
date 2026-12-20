@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 const SLIDES = [
   { src: "/gzm/hero-estate.jpg", pos: "object-[62%_55%]" },
+  { src: "/gzm/real/tent-day.jpg", pos: "object-[50%_58%]" },
   { src: "/gzm/hero-lawn.jpg", pos: "object-[58%_55%]" },
 ];
 

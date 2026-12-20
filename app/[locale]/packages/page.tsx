@@ -16,12 +16,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const DEALS: { slug: string; image: string; badge: "deal" | "winter"; contain?: boolean; extra?: { en: string; es: string }[] }[] = [
   {
     slug: "bounce-party-package",
-    image: "/gzm/castle.jpg",
+    image: "/gzm/products/bounce-party-package.jpg",
     badge: "deal",
+    contain: true,
     extra: [{ en: "1 × 13×13 bounce house of your choice", es: "1 × brincolín de 13×13 a tu elección" }],
   },
-  { slug: "gzm-20x20-package", image: "/gzm/tent-night.jpg", badge: "winter" },
-  { slug: "set-rect-8", image: "/gzm/products/set-rect-8.jpg", badge: "deal", contain: true },
+  { slug: "gzm-20x20-package", image: "/gzm/real/tent-day.jpg", badge: "winter" },
+  { slug: "set-rect-8", image: "/gzm/real/table-set-8.jpg", badge: "deal" },
 ];
 
 function DealCard({ slug, image, badge, contain, extra, l }: (typeof DEALS)[number] & { l: Locale }) {

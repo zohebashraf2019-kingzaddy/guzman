@@ -231,8 +231,10 @@ export const PRODUCTS: Product[] = [
     unitSize: { en: "Tent: 20 × 20 ft (as named)", es: "Carpa: 20 × 20 pies (según el nombre)" },
     setupQuestions: ["surface", "utilities", "access"],
     media: [
-      PHOTO("/gzm/tent-night.jpg", "GZM high-peak tent at night with string lights, a patio heater and white chairs", "Carpa de pico alto de GZM de noche con luces, calentador y sillas blancas", true, "Example setup; fire pit not part of the package."),
-      PHOTO("/gzm/tent-backyard.jpg", "White high-peak tent with sidewalls in a backyard beside a castle bounce house", "Carpa blanca de pico alto con paredes en un patio junto a un brincolín", true, "Example setup; bounce house is separate."),
+      PHOTO("/gzm/real/tent-day.jpg", "White 20×20 high-peak tent with window sidewalls, string lights, a patio heater, tables and white chairs on a lawn", "Carpa blanca de pico alto de 20×20 con paredes con ventanas, luces, calentador, mesas y sillas blancas en el pasto", true),
+      PHOTO("/gzm/real/tent-inside-heater.jpg", "Inside the tent at dusk: string lights, patio heater, rectangular tables and white chairs", "Dentro de la carpa al atardecer: luces, calentador de patio, mesas rectangulares y sillas blancas", true),
+      PHOTO("/gzm/real/tent-night-firepit.jpg", "The tent with sidewalls glowing at night beside a fire pit", "La carpa con paredes iluminada de noche junto a una fogata", true, "Fire pit not part of the package."),
+      { kind: "video", src: "/gzm/video/tent-inside.mp4", poster: "/gzm/video/tent-inside-poster.jpg", captions: { en: "/gzm/video/tent-inside.en.vtt", es: "/gzm/video/tent-inside.es.vtt" }, alt: { en: "Walk-through inside the winter tent", es: "Recorrido dentro de la carpa de invierno" }, verified: true },
     ],
     keywords: ["package", "paquete", "winter", "invierno", "tent", "carpa", "carpas", "toldo", "walls", "paredes", "chairs", "sillas", "tables", "mesas", "heater", "calentador", "lights", "luces", "20x20"],
     active: true,
