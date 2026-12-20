@@ -3,7 +3,7 @@
 export function Logo({ className = "w-[112px]", priority = false }: { className?: string; priority?: boolean }) {
   return (
     <img
-      src="/gzm/logo-gold.png"
+      src="/gzm/logo-2026.png"
       alt="GZM Party Rentals"
       width={720}
       height={562}

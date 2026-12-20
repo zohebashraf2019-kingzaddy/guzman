@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { ...pageMeta(isLocale(locale) ? locale : "en", ""), icons: { icon: "/icon.svg" } };
+  return { ...pageMeta(isLocale(locale) ? locale : "en", ""), icons: { icon: "/icon.png", apple: "/apple-icon.png" } };
 }
 
 export const viewport: Viewport = { themeColor: "#100E0A", width: "device-width", initialScale: 1 };

@@ -34,7 +34,7 @@ export function localBusinessJsonLd(locale: Locale) {
     telephone: BUSINESS.phoneE164,
     email: BUSINESS.email,
     image: `${SITE_URL}/gzm/tent-backyard.jpg`,
-    logo: `${SITE_URL}/gzm/logo-gold.png`,
+    logo: `${SITE_URL}/gzm/logo-2026.png`,
     knowsLanguage: ["en", "es"],
     areaServed: [
       { "@type": "City", name: "Reno", containedInPlace: { "@type": "State", name: "Nevada" } },
